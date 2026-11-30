@@ -1,0 +1,6 @@
+12345
+msfadmin
+admin
+root
+qwery
+password

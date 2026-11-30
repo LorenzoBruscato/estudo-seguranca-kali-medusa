@@ -1,0 +1,4 @@
+admin
+msfadmin
+root
+ftp
