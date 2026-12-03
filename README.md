@@ -1,4 +1,4 @@
-# 🔐 Auditoria de Segurança com Kali Linux, Medusa e DVWA
+# 🔐 Estudo Prático de Segurança com Kali Linux, Medusa e DVWA
 
 ![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)
 ![Linux](https://img.shields.io/badge/OS-Kali%20Linux-blue)
@@ -136,10 +136,10 @@ Os testes confirmaram a comunicação bidirecional entre Kali Linux e Metasploit
 
 **Evidências:**
 
-- `images/ambiente/01_kali_ip.png`  — IP da máquina virtual do Kali
-- `images/ambiente/02_metasploitable_ip.png` — IP da máquina virtual do Metasploitable
-- `images/ambiente/03_ping_host_only_do_Kali_para_Metasploitable2.png` — Ping do Kali para o Metasploitable
-- `images/ambiente/04_ping_host_only_do_Metasploitable2_para_Kali.png` — Ping do Metasploitable para o Kali
+- [01_kali_ip.png](images/ambiente/01_kali_ip.png)  — IP da máquina virtual do Kali
+- [02_metasploitable_ip.png](images/ambiente/02_metasploitable_ip.png) — IP da máquina virtual do Metasploitable
+- [03_ping_host_only_do_Kali_para_Metasploitable2.png](images/ambiente/03_ping_host_only_do_Kali_para_Metasploitable2.png) — Ping do Kali para o Metasploitable
+- [04_ping_host_only_do_Metasploitable2_para_Kali.png](images/ambiente/04_ping_host_only_do_Metasploitable2_para_Kali.png) — Ping do Metasploitable para o Kali
 
 ### Preparação da wordlist
 
@@ -151,18 +151,14 @@ As wordlists foram criadas para serem usadas nos testes de ataque de força brut
 # Criando lista de usuários
 echo -e "admin\nmsfadmin\nroot\nftp" >  wordlists/user.txt
 
-# Criando lista de senhas fracas
+# Criando lista de senhas
 echo -e "12345\nmsfadmin\nadmin\nroot\nqwerty\npassword" > wordlists/pass.txt
-
-# Extraindo os usuários enumerados e colocá-los em uma wordlist organizada
-grep '"user":' /auditoria-seguranca/results/enum4linux_users_raw.txt | cut -d'[' -f2 | cut -d']' -f1 | sort -u > /home/lorenzo/auditoria-seguranca/wordlists/smb_users.txt
 ```
 
 **Evidências:**
 
-- `images/ambiente/05_wordlists_criadas.png`
-- `images/ambiente/06_wordlists_visualizadas.png`
-- `images/smb/02_extracao_usuarios_smb.png`
+- [05_wordlists_criadas.png](images/ambiente/05_wordlists_criadas.png) - Wordlists criadas
+- [06_wordlists_visualizadas.png](images/ambiente/06_wordlists_visualizadas.png) - Visualização das wordlists de usuario e senha
 
 ---
 
@@ -232,11 +228,11 @@ Em seguida, realizei a validação manual das duas credenciais por meio de conex
 
 ### 1.3. Evidências
 
-- `images/ftp/01_nmap_portas_encontradas.png` — Reconhecimento das portas e serviços disponíveis.
-- `images/ftp/02_medusa_ftp_contas_e_senhas_encontradas.png` — Resultado do teste de autenticação com Medusa.
-- `images/ftp/03_resultado_medusa_ftp.png` — Resultado do que foi salvo no arquivo medusa_ftp.txt.
-- `images/ftp/04_ftp_login_validado.png` — Validação manual dos acessos FTP.
-- `images/ftp/05_resultado_porta_encontradas.png` — Resultado do que foi salvo no arquivo reconhecimento.txt.
+- [01_nmap_portas_encontradas.png](images/ftp/01_nmap_portas_encontradas.png) — Reconhecimento das portas e serviços disponíveis.
+- [02_medusa_ftp_contas_e_senhas_encontradas.png](images/ftp/02_medusa_ftp_contas_e_senhas_encontradas.png) — Resultado do teste de autenticação com Medusa.
+- [03_resultado_medusa_ftp.png](images/ftp/03_resultado_medusa_ftp.png) — Resultado salvo no arquivo medusa_ftp.txt.
+- [04_ftp_login_validado.png](images/ftp/04_ftp_login_validado.png) — Validação manual dos acessos FTP.
+- [05_resultado_porta_encontradas.png](images/ftp/05_resultado_porta_encontradas.png) — Resultado do reconhecimento de portas.
 
 ---
 
@@ -348,13 +344,13 @@ Na prática, isso evidenciou a importância de validar manualmente as credenciai
 
 ### 2.4. Evidências
 
-- `images/dvwa/01_hydra_dvwa_sucesso.png` — Resultado do Hydra identificando as credenciais.
-- `images/dvwa/02_medusa_falso_positivo.png` — Terminal mostrando os falsos positivos apresentados pelo Medusa.
-- `images/dvwa/03_dvwa_login_manual_failed.png` — Mensagem de falha apresentada pela aplicação para credenciais incorretas.
-- `images/dvwa/04_dvwa_login_manual_succeed.png` — Interface do DVWA com a autenticação bem-sucedida.
-- `images/dvwa/05_dvwa_login_manual_succeed_pos_login.png` — Interface do DVWA após autenticação bem-sucedida.
-- `images/dvwa/06_resultado_dvwa_txt.png` — Terminal mostrando o conteúdo dos arquivos .txt com os resultados salvos do Medusa e Hydra após autenticação bem-sucedida.
-- `images/dvwa/07_dvwa_security_high.png` — Nível de segurança do DVWA configurado em **High**.
+- [01_hydra_dvwa_sucesso.png](images/dvwa/01_hydra_dvwa_sucesso.png) — Resultado do Hydra identificando as credenciais.
+- [02_medusa_falso_positivo.png](images/dvwa/02_medusa_falso_positivo.png) — Terminal mostrando os falsos positivos apresentados pelo Medusa.
+- [03_dvwa_login_manual_failed.png](images/dvwa/03_dvwa_login_manual_failed.png) — Mensagem de falha apresentada pela aplicação para credenciais incorretas.
+- [04_dvwa_login_manual_succeed.png](images/dvwa/04_dvwa_login_manual_succeed.png) — Interface do DVWA com a autenticação bem-sucedida.
+- [05_dvwa_login_manual_succeed_pos_login.png](images/dvwa/05_dvwa_login_manual_succeed_pos_login.png) — Interface do DVWA após autenticação bem-sucedida.
+- [06_resultado_dvwa_txt.png](images/dvwa/06_resultado_dvwa_txt.png) — Terminal exibindo os resultados de autenticação bem-sucedida do Medusa e Hydra.
+- [07_dvwa_security_high.png](images/dvwa/07_dvwa_security_high.png) — Nível de segurança do DVWA configurado em **High**.
 
 ---
 
@@ -476,14 +472,14 @@ smb: \>
 
 ### 3.4. Evidências
 
-- `images/smb/01_enum4linux_usuarios_parte_1.png` — Execução do `enum4linux` e salvamento da saída bruta.
-- `images/smb/01_enum4linux_usuarios_parte_2.png` — Usuários identificados e seus respectivos RIDs.
-- `images/smb/02_extracao_usuarios_smb.png` — Extração dos nomes de usuários para criação da wordlist.
-- `images/smb/03_wordlist_smb_users.png` — Wordlist `smb_users.txt` validada.
-- `images/smb/04_medusa_smb_spray.png` — Execução do Password Spraying com o Medusa.
-- `images/smb/05_medusa_resultado_txt.png` — Conteúdo do arquivo de resultados do Medusa.
-- `images/smb/06_smbclient_listagem.png` — Listagem dos compartilhamentos SMB disponíveis.
-- `images/smb/07_smbclient_shell.png` — Acesso interativo ao compartilhamento `tmp` com o `smbclient`.
+- [01_enum4linux_usuarios_parte_1.png](images/smb/01_enum4linux_usuarios_parte_1.png) — Execução do `enum4linux` e salvamento da saída bruta.
+- [01_enum4linux_usuarios_parte_2.png](images/smb/01_enum4linux_usuarios_parte_2.png) — Usuários identificados e seus respectivos RIDs.
+- [02_extracao_usuarios_smb.png](images/smb/02_extracao_usuarios_smb.png) — Extração dos nomes de usuários para criação da wordlist.
+- [03_wordlist_smb_users.png](images/smb/03_wordlist_smb_users.png) — Wordlist `smb_users.txt` validada.
+- [04_medusa_smb_spray.png](images/smb/04_medusa_smb_spray.png) — Execução do Password Spraying com o Medusa.
+- [05_medusa_resultado_txt.png](images/smb/05_resultado_medusa_smb.png) — Conteúdo do arquivo de resultados do Medusa.
+- [06_smbclient_listagem.png](images/smb/06_smbclient_listagem.png) — Listagem dos compartilhamentos SMB disponíveis.
+- [07_smbclient_shell.png](images/smb/07_smbclient_shell.png) — Acesso interativo ao compartilhamento `tmp` com o `smbclient`.
 
 ---
 
