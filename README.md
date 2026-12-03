@@ -12,18 +12,17 @@
 
 ## 📌 Sobre o projeto
 
-Este projeto documenta a implementação de uma auditoria prática de segurança em um ambiente virtual controlado, com foco na análise de vulnerabilidades relacionadas à autenticação, exposição de serviços e utilização de credenciais fracas.
+Este projeto procura documentar a implementação de uma auditoria prática de segurança em um ambiente virtual controlado, com foco na análise e documentação de vulnerabilidades, mitigação, recomendações e lições aprendidas.
 
-O laboratório foi desenvolvido utilizando **Kali Linux, Metasploitable 2 e Damn Vulnerable Web Application (DVWA)**, com ferramentas como Medusa, Hydra, Nmap e Enum4linux.
+O laboratório foi desenvolvido utilizando **Kali Linux, Metasploitable 2 e Damn Vulnerable Web Application (DVWA)** e ferramentas como Medusa, Hydra, Nmap e Enum4linux.
 
 Durante o desenvolvimento, foram realizados testes simulados envolvendo:
 
-- Força bruta em serviços FTP.
-- Testes automatizados de autenticação em formulários web utilizando DVWA.
-- Enumeração de usuários e Password Spraying em serviços SMB.
+- Ataque de força bruta em serviços FTP.
+- Automação de tentativas em formulários web (DVWA).
+- Enumeração de usuários.
+- Password Spraying em serviços SMB.
 - Validação manual das credenciais identificadas.
-- Análise de falsos positivos apresentados por ferramentas automatizadas.
-- Proposição de medidas de mitigação.
 
 Todas as atividades foram realizadas exclusivamente em máquinas virtuais conectadas por uma rede isolada (Host-Only), com finalidade educacional.
 
@@ -35,8 +34,6 @@ Todas as atividades foram realizadas exclusivamente em máquinas virtuais conect
 - [x] Identificar serviços expostos utilizando Nmap.
 - [x] Realizar testes de autenticação no serviço FTP.
 - [x] Avaliar mecanismos de autenticação web utilizando DVWA.
-- [x] Comparar os resultados obtidos com Medusa e Hydra.
-- [x] Identificar e analisar falsos positivos.
 - [x] Realizar enumeração de usuários em serviços SMB.
 - [x] Executar testes de Password Spraying.
 - [x] Validar manualmente os acessos identificados.
@@ -48,10 +45,10 @@ Todas as atividades foram realizadas exclusivamente em máquinas virtuais conect
 
 | Ferramenta | Finalidade |
 |---|---|
-| Kali Linux | Sistema operacional utilizado para auditoria |
-| Metasploitable 2 | Máquina virtual intencionalmente vulnerável |
+| Kali Linux | Sistema operacional |
+| Metasploitable 2 | Máquina virtual vulnerável |
 | DVWA | Aplicação web vulnerável para estudos |
-| Nmap | Reconhecimento de portas e identificação de serviços |
+| Nmap | Reconhecimento de portas e serviços |
 | Medusa | Testes automatizados de autenticação |
 | Hydra | Testes de autenticação em serviços e aplicações web |
 | Enum4linux | Enumeração de informações SMB |
@@ -70,7 +67,7 @@ Todas as atividades foram realizadas exclusivamente em máquinas virtuais conect
 
 O laboratório foi configurado no VirtualBox com duas máquinas virtuais conectadas por uma rede isolada do tipo **Host-Only**, permitindo a realização dos testes de segurança em um ambiente controlado.
 
-**Nota de segurança:** Os endereços IP `192.168.56.x` pertencem à sub-rede utilizada pelo adaptador Host-Only do VirtualBox. Foram mantidos na documentação para facilitar a reprodução e a compreensão da configuração do ambiente.
+**Nota:** Os endereços IP `192.168.56.x` pertencem à sub-rede utilizada pelo adaptador Host-Only do VirtualBox. Eles foram mantidos na documentação para facilitar a reprodução e a compreensão da configuração do ambiente.
 
 ### Configuração das máquinas
 
@@ -99,32 +96,7 @@ O laboratório foi configurado no VirtualBox com duas máquinas virtuais conecta
                                DVWA
 ```
 
-### Preparação do ambiente e wordlists
-
-Para garantir a comunicação e o isolamento do laboratório, validei a configuração de rede utilizando os comandos `ifconfig` e `ping`.
-
-Os testes confirmaram a comunicação bidirecional entre Kali Linux e Metasploitable 2, com 0% de perda de pacotes na interface Host-Only.
-
-As wordlists utilizadas nos testes foram criadas manualmente para simular cenários comuns de ambientes reais, com foco em usuários padrão e senhas fracas.
-
-**Criação das wordlists de usuários e senhas (FTP/DVWA):**
-
-```bash
-# Criando lista de usuários
-echo -e "admin\nmsfadmin\nroot\nftp" >  wordlists/user.txt
-
-# Criando lista de senhas fracas
-echo -e "12345\nmsfadmin\nadmin\nroot\nqwerty\npassword" > wordlists/pass.txt
-```
-
-**Evidências:**
-
-- `images/ambiente/01_kali_ip.png`
-- `images/ambiente/02_metasploitable_ip.png`
-- `images/ambiente/03_ping_host_only_do_Kali_para_Metasploitable2.png`
-- `images/ambiente/04_ping_host_only_do_Metasploitable2_para_Kali.png`
-- `images/ambiente/05_wordlists_criadas.png`
-- `images/ambiente/06_wordlists_visualizadas.png`
+---
 
 ## 📁 Estrutura do projeto
 
@@ -154,29 +126,57 @@ auditoria-seguranca-kali-medusa/
     └── smb/
 ```
 
-### Wordlists utilizadas
+---
 
-| Arquivo | Finalidade |
-|---|---|
-| `user.txt` | Lista de usuários para FTP e DVWA |
-| `pass.txt` | Lista de senhas comuns e fracas |
-| `smb_users.txt` | Usuários extraídos durante a enumeração SMB |
+### Preparação do ambiente
 
-Os caminhos utilizados nos comandos são relativos à raiz do repositório, facilitando a reprodução do laboratório.
+Para garantir a comunicação e o isolamento do laboratório, validei a configuração de rede utilizando os comandos `ifconfig` e `ping`.
+
+Os testes confirmaram a comunicação bidirecional entre Kali Linux e Metasploitable 2, com 0% de perda de pacotes na interface Host-Only.
+
+**Evidências:**
+
+- `images/ambiente/01_kali_ip.png`  — IP da máquina virtual do Kali
+- `images/ambiente/02_metasploitable_ip.png` — IP da máquina virtual do Metasploitable
+- `images/ambiente/03_ping_host_only_do_Kali_para_Metasploitable2.png` — Ping do Kali para o Metasploitable
+- `images/ambiente/04_ping_host_only_do_Metasploitable2_para_Kali.png` — Ping do Metasploitable para o Kali
+
+### Preparação da wordlist
+
+As wordlists foram criadas para serem usadas nos testes de ataque de força bruta, com usuários e senhas comuns encontrados em ambientes reais.
+
+**Criação das wordlists de usuários e senhas**
+
+```bash
+# Criando lista de usuários
+echo -e "admin\nmsfadmin\nroot\nftp" >  wordlists/user.txt
+
+# Criando lista de senhas fracas
+echo -e "12345\nmsfadmin\nadmin\nroot\nqwerty\npassword" > wordlists/pass.txt
+
+# Extraindo os usuários enumerados e colocá-los em uma wordlist organizada
+grep '"user":' /auditoria-seguranca/results/enum4linux_users_raw.txt | cut -d'[' -f2 | cut -d']' -f1 | sort -u > /home/lorenzo/auditoria-seguranca/wordlists/smb_users.txt
+```
+
+**Evidências:**
+
+- `images/ambiente/05_wordlists_criadas.png`
+- `images/ambiente/06_wordlists_visualizadas.png`
+- `images/smb/02_extracao_usuarios_smb.png`
 
 ---
 
 # 🔎 Resultados das atividades
 
-## 1. Auditoria de autenticação FTP (Porta 21)
+## 1. Auditoria de autenticação FTP
 
-**Objetivo:** Identificar credenciais fracas no serviço FTP.
+**Objetivo:** Realizar um ataque de força bruta no serviço de FTP usando as wordlists criadas.
 
-**Execução:** Utilizei o Nmap para identificar o serviço disponível e o Medusa para realizar testes automatizados de autenticação.
+**Execução:** Utilizei o Nmap para identificar os serviços disponíveis para analisar quais ataques eu poderia utilizar.
 
 ### 1.1. Reconhecimento do serviço
 
-O Nmap identificou o serviço `vsftpd 2.3.4` operando na porta 21.
+Usei o Nmap para fazer uma varredura nos serviços disponíveis no IP do Metasploitable.
 
 **Comando utilizado:**
 
@@ -185,9 +185,22 @@ nmap -sV -p 21,22,80,139,445 192.168.56.102 \
 -oN results/reconhecimento.txt
 ```
 
+**Resultado:**
+
+21/tcp – FTP: serviço vsftpd 2.3.4, responsável pela transferência de arquivos. Esse foi o serviço escolhido para realizar os testes de força bruta.
+
+22/tcp – SSH: serviço OpenSSH 4.7p1 Debian 8ubuntu1, utilizado para acesso remoto seguro ao sistema.
+
+80/tcp – HTTP: serviço Apache httpd 2.2.8, responsável pela hospedagem e disponibilização de páginas e aplicações web.
+
+139/tcp – NetBIOS-SSN: serviço associado ao Samba, utilizado para compartilhamento de arquivos e comunicação em redes.
+
+445/tcp – SMB: serviço Samba, também relacionado ao compartilhamento de arquivos e recursos na rede.
+
+
 ### 1.2. Teste de autenticação com Medusa
 
-Após identificar o serviço FTP, utilizei o Medusa para realizar tentativas de autenticação com as wordlists preparadas.
+Após identificar o serviço FTP, utilizei o Medusa para realizar o ataque de força bruta às wordlists preparadas.
 
 **Comando utilizado:**
 
@@ -199,11 +212,23 @@ medusa -h 192.168.56.102 \
 -O results/medusa_ftp.txt
 ```
 
-**Resultado:** O Medusa realizou os testes e identificou credenciais válidas no serviço FTP. Foram encontradas duas combinações de acesso: o usuário `msfadmin` com a senha `msfadmin` e o usuário `ftp` com a senha `12345`.
+---
 
-*(Nota: Embora eu não tenha registrado no arquivo de log as outras senhas que também deram certo com o usuário ftp, todas elas podem ser visualizadas e atestadas na evidência 02_medusa_ftp_contas_e_senhas_encontradas.png)*
+**Parâmetros utilizados:**
 
-Posteriormente, realizei a validação manual de ambas as credenciais por meio de conexões FTP, confirmando os acessos bem-sucedidos, conforme demonstrado na imagem `images/ftp/04_ftp_login_validado.png`.
+- `-h 192.168.56.102`: informa o endereço IP do alvo que será testado.
+- `-U wordlists/user.txt`: define o arquivo contendo a lista de nomes de usuários que serão utilizados nas tentativas de autenticação.
+- `-P wordlists/pass.txt`: define o arquivo contendo a lista de senhas que serão testadas.
+- `-M ftp`: especifica o módulo FTP, indicando ao Medusa qual serviço será utilizado nos testes.
+- `-t 6`: define a execução de até 6 tentativas simultâneas.
+- `-O results/medusa_ftp.txt`: indica o arquivo onde os resultados da execução serão armazenados.
+
+---
+
+**Resultado:** O Medusa realizou diversas tentativas de autenticação no serviço FTP, combinando os usuários e as senhas presentes nas wordlists. Durante o teste, foram identificadas múltiplas credenciais válidas. Dentre os resultados encontrados, dois foram registrados no arquivo results/medusa_ftp.txt e selecionados para dar continuidade à análise.
+
+Em seguida, realizei a validação manual das duas credenciais por meio de conexões FTP, confirmando que ambas permitiam acesso ao serviço.
+
 
 ### 1.3. Evidências
 
@@ -215,56 +240,85 @@ Posteriormente, realizei a validação manual de ambas as credenciais por meio d
 
 ---
 
-## 2. Análise de autenticação Web com DVWA
+## 2. Análise de autenticação Web (DVWA)
 
-**Objetivo:** Avaliar a robustez do mecanismo de autenticação de uma aplicação web frente a tentativas automatizadas de login.
-
-Para essa etapa, utilizamos o DVWA (Damn Vulnerable Web Application), uma aplicação intencionalmente vulnerável desenvolvida para estudos de segurança.
-
-Inicialmente, realizei os testes utilizando o Medusa.
+**Objetivo:** Verificar como o DVWA se comporta diante de tentativas automatizadas de login, usando as wordlists de usuário e senha.
 
 ### 2.1. Execução do teste com Medusa
 
-Utilizei o módulo `web-form` para automatizar as tentativas de autenticação no formulário de login do DVWA.
+Comecei utilizando o módulo web-form do Medusa para automatizar as tentativas de autenticação no formulário de login da aplicação.
 
 **Comando utilizado:**
 
 ```bash
-medusa -h 192.168.56.102 \
--U wordlists/user.txt \
--P wordlists/pass.txt \
--M web-form \
--m PAGE:"/dvwa/login.php" \
--m FORM:"username=^USER^&password=^PASS^&Login=Login" \
--m "Fail:Login failed" \
--t 4 \
+medusa -h 192.168.56.102 
+-U wordlists/user.txt 
+-P wordlists/pass.txt 
+-M web-form 
+-m PAGE:"/dvwa/login.php" 
+-m FORM:"username=^USER^&password=^PASS^&Login=Login" 
+-m "Fail:Login failed" 
+-t 4 
 -O results/medusa_dvwa.txt
 ```
 
-**Resultado:** Durante a execução, o Medusa apresentou **falsos positivos**, indicando autenticações bem-sucedidas para todos os usuários da wordlist (`admin`, `msfadmin`, `root` e `ftp`), mesmo utilizando a senha incorreta `12345`.
+---
 
-**Análise do problema:**
+**Parâmetros utilizados no comando:**
 
-Ao analisar os resultados, identifiquei que a ferramenta estava interpretando incorretamente as respostas HTTP retornadas pela aplicação.
+- `-h 192.168.56.102`: informa o endereço IP da máquina que hospeda a aplicação.
+- `-U wordlists/user.txt`: define o arquivo contendo a lista de possíveis nomes de usuário.
+- `-P wordlists/pass.txt`: define o arquivo contendo a lista de possíveis senhas.
+- `-M web-form`: seleciona o módulo de autenticação por formulário web.
+- `-m PAGE:"/dvwa/login.php"`: informa o caminho da página de login da aplicação.
+- `-m FORM:"username=^USER^&password=^PASS^&Login=Login"`: define os campos enviados pelo formulário. Os marcadores `^USER^` e `^PASS^` são substituídos pelas combinações de usuários e senhas durante os testes.
+- `-m "Fail:Login failed"`: define a mensagem utilizada para identificar tentativas de autenticação mal sucedidas.
+- `-t 4`: define a quantidade de tarefas simultâneas durante a execução.
+- `-O results/medusa_dvwa.txt`: salva os resultados da execução no arquivo indicado.
 
-O falso positivo ocorreu devido ao comportamento dos redirecionamentos HTTP (Status 302) utilizados pelo DVWA ao apresentar mensagens de erro. Como o Medusa não interpretou corretamente o redirecionamento e não identificou a string `"Login failed"` na resposta inicial, considerou equivocadamente que a autenticação havia sido bem-sucedida.
+---
+
+**Resultado:**
+
+Durante a execução, o Medusa apresentou **falsos positivos**, **indicando** autenticações bem-sucedidas para todos os usuários da wordlist (`admin`, `msfadmin`, `root` e `ftp`), mesmo utilizando a senha incorreta `12345`.
+
+**Por que o falso positivo?**
+
+O DVWA estava no nível High, e nesse nível a aplicação exige um user_token único a cada requisição. O comando do Medusa foi montado apenas com os campos username, password e Login, sem enviar esse token. Sem o token, o servidor rejeita o pacote de uma forma diferente da mensagem Login failed que eu havia configurado como critério de falha. Como o Medusa não reconhecia essa resposta como falha, ele passou a interpretar as tentativas incorretas como autenticações bem-sucedidas — daí os falsos positivos para todos os usuários.
+
+Na prática, o critério de falha que eu defini não cobria a resposta real da aplicação no nível High. Por isso, precisei verificar os resultados manualmente e compará-los com outra ferramenta antes de tirar qualquer conclusão.
 
 ### 2.2. Repetição do teste utilizando Hydra
 
-Após identificar os falsos positivos na execução do Medusa, utilizei uma segunda ferramenta, o Hydra, para repetir os testes de autenticação e obter resultados mais precisos.
+Depois de identificar os falsos positivos na execução do Medusa, decidi repetir os testes com uma segunda ferramenta, o Hydra, para ter uma segunda opinião sobre o comportamento da aplicação.
 
-Utilizei o módulo `http-post-form`, configurando uma condição de falha baseada na mensagem apresentada pelo DVWA quando as credenciais são inválidas.
+Usei o módulo http-post-form, configurando uma condição de falha baseada na mensagem que a aplicação web apresenta quando as credenciais são inválidas.
 
 **Comando utilizado:**
 
 ```bash
-hydra -L wordlists/user.txt \
--P wordlists/pass.txt \
-192.168.56.102 http-post-form \
-"/dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:Login failed" \
+hydra -L wordlists/user.txt 
+-P wordlists/pass.txt 
+192.168.56.102 http-post-form 
+"/dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:Login failed" 
 -o results/hydra_dvwa.txt
 ```
 
+---
+
+**Parâmetros utilizados no comando:**
+
+- `-L wordlists/user.txt`: arquivo contendo a lista de possíveis nomes de usuário.
+- `-P wordlists/pass.txt`: arquivo contendo a lista de possíveis senhas.
+- `192.168.56.102`: endereço IP da máquina Metasploitable 2.
+- `http-post-form`: módulo utilizado para realizar tentativas de autenticação por meio de um formulário HTTP POST.
+- `/dvwa/login.php`: caminho da página de login do DVWA.
+- `username=^USER^`: campo em que a Hydra insere cada nome de usuário da lista.
+- `password=^PASS^`: campo em que a Hydra insere cada senha da lista.
+- `Login=Login`: parâmetro enviado pelo formulário para realizar a tentativa de autenticação.
+- `Login failed`: mensagem utilizada pela Hydra para identificar uma tentativa de login malsucedida.
+- `-o results/hydra_dvwa.txt`: salva os resultados da execução no arquivo indicado.
+---
 **Resultado:** O Hydra identificou a seguinte combinação de credenciais:
 
 | Campo | Resultado |
@@ -279,23 +333,28 @@ Posteriormente, realizei a validação manual diretamente na interface web do DV
 | Critério | Medusa | Hydra |
 |---|---|---|
 | Módulo utilizado | `web-form` | `http-post-form` |
-| Critério de falha | String configurada em `Fail:` | Mensagem `Login failed` |
-| Resultado | Apresentou falsos positivos | Identificou uma combinação válida |
-| Precisão observada | Inconsistente neste cenário | Confirmada manualmente |
-| Validação | Necessitou de investigação adicional | Confirmada na interface web |
+| Identificação de falha | String configurada em `Fail:` | Mensagem `Login failed` |
+| Token Anti-CSRF (`user_token`) | Não incluído no comando | Não incluído no comando |
+| Resultado obtido | Apresentou possíveis falsos positivos | Identificou uma combinação de credenciais válida |
+| Precisão dos resultados | Inconsistente neste cenário | Resultado confirmado manualmente |
+| Validação | Exigiu investigação adicional | Confirmada pela interface web |
 
-**Conclusão técnica:**
+**Resultado:**
 
-A precisão da auditoria depende da capacidade da ferramenta de lidar com o fluxo HTTP da aplicação. O Medusa falhou ao não processar corretamente os redirecionamentos e a sessão do DVWA, gerando falsos positivos. O Hydra lidou com o fluxo adequadamente e identificou a credencial verdadeira. Isso reforça que resultados automatizados exigem validação manual, conforme comprovado pela tentativa de login falha no navegador.
+Os testes mostraram que a escolha e a configuração das ferramentas de auditoria influenciam diretamente a confiabilidade dos resultados. O Medusa apresentou falsos positivos por causa da inconsistência na identificação das respostas de falha, agravada pela exigência do **user_token** no **High**, enquanto o Hydra identificou a combinação admin:password, que depois confirmei por meio de autenticação manual na aplicação.
+
+Na prática, isso evidenciou a importância de validar manualmente as credenciais identificadas, sem tratar o resultado da ferramenta como prova definitiva de acesso.
+
 
 ### 2.4. Evidências
 
 - `images/dvwa/01_hydra_dvwa_sucesso.png` — Resultado do Hydra identificando as credenciais.
 - `images/dvwa/02_medusa_falso_positivo.png` — Terminal mostrando os falsos positivos apresentados pelo Medusa.
 - `images/dvwa/03_dvwa_login_manual_failed.png` — Mensagem de falha apresentada pela aplicação para credenciais incorretas.
-- `images/dvwa/04_dvwa_login_manual_succeed.png` — Interface do DVWA autenticação bem-sucedida.
+- `images/dvwa/04_dvwa_login_manual_succeed.png` — Interface do DVWA com a autenticação bem-sucedida.
 - `images/dvwa/05_dvwa_login_manual_succeed_pos_login.png` — Interface do DVWA após autenticação bem-sucedida.
-- `images/dvwa/06_resultado_dvwa_txt.png` — Terminal mostrando o conteúdo dos arquivos .txt com os resultados salvos do Medusa e Hydra.
+- `images/dvwa/06_resultado_dvwa_txt.png` — Terminal mostrando o conteúdo dos arquivos .txt com os resultados salvos do Medusa e Hydra após autenticação bem-sucedida.
+- `images/dvwa/07_dvwa_security_high.png` — Nível de segurança do DVWA configurado em **High**.
 
 ---
 
@@ -309,7 +368,7 @@ A precisão da auditoria depende da capacidade da ferramenta de lidar com o flux
 
 ### 3.1. Enumeração e tratamento de dados
 
-Inicialmente, utilizei o Enum4linux para extrair informações sobre os usuários disponíveis no serviço SMB.
+Comecei usando o Enum4linux para extrair informações sobre os usuários disponíveis no serviço SMB.
 
 **Extração dos usuários:**
 
@@ -317,46 +376,60 @@ Inicialmente, utilizei o Enum4linux para extrair informações sobre os usuário
 enum4linux -U 192.168.56.102 | tee results/enum4linux_users_raw.txt
 ```
 
-Após a extração, utilizei ferramentas de processamento de texto do Linux para filtrar e organizar os nomes dos usuários encontrados.
+Depois da extração, usei ferramentas de processamento de texto do Linux para filtrar e organizar os nomes dos usuários encontrados.
 
 **Tratamento da wordlist:**
 
 ```bash
 grep "user:" results/enum4linux_users_raw.txt | cut -d'[' -f2 | cut -d']' -f1 | sort -u > wordlists/smb_users.txt
 ```
-
-O comando utiliza:
+---
+**Parâmetros utilizados no comando:**
 
 - `grep`: filtra as linhas que contêm informações de usuários.
 - `cut`: extrai os nomes localizados entre colchetes.
 - `sort -u`: organiza os resultados e remove duplicatas.
 - `>`: salva a lista processada no arquivo `smb_users.txt`.
 
-**Evidências:**
+---
 
-- `images/smb/01_enum4linux_usuarios_parte_1.png` — Comando da enumeração de usuários.
-- `images/smb/01_enum4linux_usuarios_parte_2.png` — Resultado da enumeração de usuários.
-- `images/smb/02_extracao_usuarios_smb.png` — Tratamento dos dados e criação da wordlist.
-- `images/smb/03_wordlist_smb_users.png` — Resultado da wordlist enum4linux_users_raw.txt.
+**Resultado:** O arquivo foi formatado como uma wordlist contendo apenas os nomes dos usuários que serão usados no Password Spraying.
 
 
 ### 3.2. Execução do Password Spraying com Medusa
 
-Após organizar os usuários identificados, utilizei o Medusa para testar uma senha comum contra as contas encontradas.
+Depois de organizar os usuários identificados, usei o Medusa para testar uma senha comum contra as contas encontradas.
 
 **Comando utilizado:**
 
 ```bash
-medusa -h 192.168.56.102 \
--U wordlists/smb_users.txt \
--p "msfadmin" \
--M smbnt -t 6 \
+medusa -h 192.168.56.102 
+-U wordlists/smb_users.txt 
+-p "msfadmin" 
+-M smbnt 
+-t 6 
 -O results/medusa_smb_spray.txt
 ```
 
+---
+
+**Parâmetros utilizados no comando:**
+
+- `-h 192.168.56.102`: informa o endereço IP da máquina Metasploitable 2.
+- `-U wordlists/smb_users.txt`: define o arquivo contendo a lista de possíveis nomes de usuário.
+- `-p "msfadmin"`: define **uma única senha** a ser testada contra todos os usuários.
+- `-M smbnt`: seleciona o módulo responsável por realizar a autenticação no serviço SMB/NT.
+- `-t 6`: define a quantidade de tarefas simultâneas durante a execução.
+- `-O results/medusa_smb_spray.txt`: salva os resultados da execução no arquivo indicado.
+
+> **Maiúsculo ou minúsculo?**
+> É o `p` minúsculo que caracteriza o Password Spraying. Caso fosse `-P` (como foi no FTP), o Medusa leria uma wordlist de senhas.
+
+---
+
 **Resultado:** O Medusa encontrou uma credencial válida para o usuário `msfadmin`, identificando acesso administrativo ao compartilhamento `ADMIN$`.
 
-Resultado apresentado pela ferramenta:
+**Saída da ferramenta:**
 
 ```text
 ACCOUNT FOUND: [smbnt]
@@ -366,11 +439,12 @@ Password: msfadmin
 [SUCCESS (ADMIN$ - Access Allowed)]
 ```
 
-O resultado demonstrou que a combinação de usuário e senha utilizada permitia acesso ao serviço SMB com privilégios administrativos no ambiente de laboratório.
+**Análise:** Na prática, isso mostrou que a combinação de usuário e senha utilizada permitia acesso ao serviço SMB com privilégios administrativos no ambiente de laboratório.
+
 
 ### 3.3. Validação manual utilizando SMBClient
 
-Após identificar as credenciais `msfadmin:msfadmin`, realizei uma validação manual utilizando o `smbclient` para confirmar o acesso ao servidor SMB.
+Após identificar as credenciais `msfadmin:msfadmin`, fiz uma validação manual com o `smbclient` para confirmar o acesso ao servidor SMB.
 
 **Listagem dos compartilhamentos disponíveis:**
 
@@ -398,7 +472,7 @@ Após a autenticação, foi possível obter um shell interativo do SMBClient:
 smb: \>
 ```
 
-Essa etapa confirmou manualmente o acesso ao serviço e permitiu verificar os compartilhamentos disponíveis.
+**Resultado:** Essa etapa confirmou manualmente o acesso ao serviço e permitiu verificar os compartilhamentos disponíveis para quem é administrador do sistema.
 
 ### 3.4. Evidências
 
@@ -417,39 +491,39 @@ Essa etapa confirmou manualmente o acesso ao serviço e permitiu verificar os co
 
 Durante o desenvolvimento do projeto, foi possível compreender na prática diferentes aspectos relacionados à auditoria de segurança.
 
-**1. A interpretação das respostas importa tanto quanto a execução dos comandos.**
+## **1. A interpretação das respostas importa tanto quanto a execução dos comandos**
 
-A comparação entre Medusa e Hydra demonstrou que ferramentas automatizadas podem apresentar resultados inconsistentes.
+A comparação entre Medusa e Hydra demonstrou a importância de não recorrer apenas a uma ferramenta para realizar uma análise ou um teste.
 
-**2. A enumeração auxilia na identificação de possíveis alvos.**
+## **2. A enumeração auxilia na identificação de possíveis alvos**
 
 O uso do Enum4linux permitiu identificar informações sobre os usuários disponíveis no serviço SMB, tornando os próximos testes mais direcionados.
 
-**3. O processamento de dados via CLI é importante.**
+## **3. O processamento de dados via CLI é importante**
 
-A utilização de ferramentas como `grep`, `cut` e `sort` demonstrou como informações extraídas de serviços podem ser filtradas, organizadas e transformadas em arquivos úteis para outras ferramentas.
+A utilização de ferramentas como `grep`, `cut` e `sort` demonstrou como informações extraídas de serviços podem ser filtradas, organizadas e transformadas em arquivos úteis para outras ferramentas, como fizemos ao criar uma nova wordlist para o ataque SMB.
 
-**4. Password Spraying é diferente de força bruta tradicional.**
+## **4. Password Spraying é diferente de força bruta**
 
-Enquanto a força bruta tradicional utiliza várias senhas contra uma conta, o Password Spraying utiliza uma senha contra várias contas.
+Enquanto a força bruta utiliza uma wordlist de senhas contra um usuário, o Password Spraying utiliza uma única senha contra uma wordlist de usuários.
 
-**5. A validação manual é indispensável.**
+## **5. A validação manual é indispensável**
 
-Resultados apresentados por ferramentas automatizadas precisam ser investigados e confirmados antes de serem considerados evidências de uma vulnerabilidade.
+Todos os resultados devem ser verificados antes de serem documentados e aceitos como verdade.
 
-**6. Conhecer as limitações das ferramentas é fundamental.**
+## **6. Conhecer as limitações das ferramentas**
 
-A utilização de diferentes ferramentas e a comparação dos resultados permitiram compreender que nenhuma ferramenta deve ser considerada infalível.
+A utilização de diferentes ferramentas e a comparação dos resultados permitiram compreender que nenhuma ferramenta deve ser considerada infalível. O falso positivo do Medusa, por exemplo, foi uma surpresa na prática.
 
-**7. Senhas fracas representam riscos de segurança.**
+## **7. Senhas fracas representam riscos de segurança**
 
-Credenciais simples, previsíveis ou reutilizadas podem facilitar acessos não autorizados quando não existem mecanismos adequados de proteção.
+Credenciais simples, previsíveis ou reutilizadas podem facilitar acessos não autorizados quando não existem mecanismos adequados de proteção. **Nas nossas execuções, usamos as mesmas wordlists para FTP, DVWA e SMB, o que acabou sendo um exemplo prático disso.**
 
 ---
 
 # 🛡️ Mitigações e recomendações
 
-Com base nos cenários analisados, algumas medidas podem reduzir os riscos identificados.
+Com base nos cenários analisados, reuni abaixo algumas medidas que podem reduzir os riscos identificados. A ideia não é esgotar o tema, mas apontar o que faria diferença real em cada serviço testado.
 
 ### 1. FTP
 
@@ -459,7 +533,9 @@ Com base nos cenários analisados, algumas medidas podem reduzir os riscos ident
 - Restringir o acesso ao serviço apenas a usuários autorizados.
 - Monitorar tentativas consecutivas de autenticação.
 
-### 2. Aplicações Web
+> No FTP, o serviço foi encontrado com credenciais fracas e sem qualquer barreira às tentativas repetidas. Trocar o protocolo por uma versão segura e eliminar contas padrão já reduziria boa parte da superfície de ataque.
+
+### 2. Aplicações Web (DVWA)
 
 - Implementar limitação de tentativas de autenticação (Rate Limiting).
 - Utilizar autenticação multifator (MFA).
@@ -468,6 +544,8 @@ Com base nos cenários analisados, algumas medidas podem reduzir os riscos ident
 - Implementar políticas de bloqueio temporário de contas.
 - Gerenciar corretamente sessões e cookies de autenticação.
 
+> No DVWA, ficou claro que a aplicação aceitava muitas tentativas de login sem bloqueio. Rate limiting e MFA teriam dificultado bastante o teste automatizado, e o monitoramento de falhas consecutivas ajudaria a identificar o comportamento suspeito antes que virasse acesso.
+
 ### 3. SMB
 
 - Utilizar senhas fortes, únicas e não reutilizadas.
@@ -475,6 +553,8 @@ Com base nos cenários analisados, algumas medidas podem reduzir os riscos ident
 - Desabilitar protocolos SMB obsoletos.
 - Aplicar o princípio do menor privilégio.
 - Monitorar tentativas suspeitas de autenticação e enumeração.
+
+> O caso do SMB foi o mais direto: a mesma senha funcionou para várias contas e a enumeração prévia deixou claro quem eram os alvos. Senhas únicas e a restrição do serviço a redes confiáveis teriam quebrado essa lógica.
 
 ### 4. Recomendações gerais
 
@@ -485,7 +565,11 @@ Com base nos cenários analisados, algumas medidas podem reduzir os riscos ident
 - Promover a conscientização dos usuários.
 - Adotar autenticação multifator sempre que possível.
 
-## 🔎 Vulnerabilidades associadas — CWE
+> A maioria dos problemas encontrados não vem de falhas complexas, mas de configurações básicas deixadas de lado. Atualização, monitoramento e políticas claras resolvem boa parte do que foi visto aqui.
+
+--- 
+
+# 🔎 Vulnerabilidades associadas — CWE
 
 As categorias abaixo representam referências relacionadas aos problemas estudados no laboratório.
 
@@ -499,11 +583,11 @@ As categorias abaixo representam referências relacionadas aos problemas estudad
 
 # ⚠️ Segurança e responsabilidade
 
-Todas as atividades deste projeto foram realizadas em um ambiente virtual isolado, utilizando máquinas configuradas intencionalmente para fins de aprendizado e experimentação.
+Todas as atividades deste projeto foram realizadas em um ambiente virtual isolado, com fins exclusivamente didáticos, utilizando máquinas configuradas intencionalmente para aprendizado e experimentação.
 
 Nenhum teste foi direcionado a sistemas, redes ou serviços de terceiros.
 
-As ferramentas e técnicas apresentadas devem ser utilizadas exclusivamente em ambientes próprios ou mediante autorização explícita dos responsáveis.
+As ferramentas e técnicas apresentadas devem ser utilizadas apenas em ambientes próprios ou mediante autorização explícita.
 
 ---
 
@@ -525,8 +609,6 @@ As ferramentas e técnicas apresentadas devem ser utilizadas exclusivamente em a
 **Lorenzo Bruscato**
 
 Estudante de Ciência da Computação, interessado em Cibersegurança, infraestrutura e redes de computadores.
-
-Este projeto foi desenvolvido com o objetivo de aplicar conhecimentos práticos em auditoria de segurança, testes de autenticação e análise de vulnerabilidades.
 
 **GitHub:** [LorenzoBruscato](https://github.com/LorenzoBruscato)
 
