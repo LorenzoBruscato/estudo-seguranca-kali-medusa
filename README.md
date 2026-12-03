@@ -223,10 +223,22 @@ medusa -h 192.168.56.102 \
 
 **Resultado:** O Medusa realizou diversas tentativas de autenticação no serviço FTP, combinando os usuários e as senhas presentes nas wordlists. Durante o teste, foram identificadas múltiplas credenciais válidas. Dentre os resultados encontrados, dois foram registrados no arquivo results/medusa_ftp.txt e selecionados para dar continuidade à análise.
 
-Em seguida, realizei a validação manual das duas credenciais por meio de conexões FTP, confirmando que ambas permitiam acesso ao serviço.
+### 1.3. Acesso com o FTP
+
+**Comando utilizado:**
+
+```bash
+ftp 192.168.56.102
+```
+
+> Após estabelecer a conexão, realizei os testes utilizando as duas credenciais salvas no arquivo medusa_ftp.txt ou utilizar qualquer outra credencial encontrada no comando anterior.
+
+---
+
+**Resultado:** Em seguida, realizei a validação manual das duas credenciais por meio de conexões FTP, confirmando que ambas permitiam acesso ao serviço.
 
 
-### 1.3. Evidências
+### 1.4. Evidências
 
 - [01_nmap_portas_encontradas.png](images/ftp/01_nmap_portas_encontradas.png) — Reconhecimento das portas e serviços disponíveis.
 - [02_medusa_ftp_contas_e_senhas_encontradas.png](images/ftp/02_medusa_ftp_contas_e_senhas_encontradas.png) — Resultado do teste de autenticação com Medusa.
